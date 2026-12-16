@@ -1,0 +1,20 @@
+# data never goes into the repo (H&M competition terms)
+/data/
+/artifacts/
+*.parquet
+*.csv
+*.zip
+kaggle.json
+
+
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+spark-warehouse/
+metastore_db/
+derby.log
+.env*
+.DS_Store
