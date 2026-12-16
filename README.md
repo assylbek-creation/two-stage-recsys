@@ -48,7 +48,7 @@ flowchart LR
 
 ## Quickstart
 
-Requirements: [uv](https://docs.astral.sh/uv/), Java 17 for PySpark (`brew install openjdk@17`), a Kaggle API token with the competition rules accepted.
+Requirements: [uv](https://docs.astral.sh/uv/), Java 17 for PySpark (`brew install openjdk@17`; the Makefile picks it up automatically), a Kaggle API token with the competition rules accepted.
 
 ```bash
 make setup       # .venv with Python 3.12

@@ -1,3 +1,14 @@
+# PySpark needs Java 17. Use Homebrew's keg-only openjdk@17 if JAVA_HOME is not already set.
+BREW_JDK := /opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home
+ifeq ($(JAVA_HOME),)
+  ifneq ($(wildcard $(BREW_JDK)),)
+    export JAVA_HOME := $(BREW_JDK)
+  endif
+endif
+ifneq ($(JAVA_HOME),)
+  export PATH := $(JAVA_HOME)/bin:$(PATH)
+endif
+
 .PHONY: setup data etl baselines baselines-test test lint fmt
 
 setup:          ## create .venv with everything needed for weeks 1-2
