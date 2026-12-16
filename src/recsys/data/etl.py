@@ -57,8 +57,12 @@ def transform_customers(customers: DataFrame) -> DataFrame:
 
 
 def transform_articles(articles: DataFrame) -> DataFrame:
+    # *_no / *_id columns and these two codes are numeric; index_code is a letter (A, B, D, ...).
+    numeric_codes = {"product_code", "colour_group_code"}
     int_cols = [
-        c for c in articles.columns if c.endswith(("_id", "_no", "_code")) and c != "article_id"
+        c
+        for c in articles.columns
+        if c != "article_id" and (c.endswith(("_id", "_no")) or c in numeric_codes)
     ]
     return articles.select(
         F.col("article_id").cast("int").alias("article_id"),

@@ -2,20 +2,20 @@
 
 Candidate retrieval with a **two-tower model + FAISS**, re-ranking with **LightGBM LambdaRank**, features in **PySpark**, served by **FastAPI** with measured latency. Trained and evaluated on the [H&M Personalized Fashion Recommendations](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations) dataset (31M purchases, 1.4M customers, 105k articles).
 
-> **Status:** work in progress. Week 1 (data pipeline, evaluation, baselines) is in place; see the [roadmap](docs/ROADMAP.md).
+> **Status:** work in progress. Data pipeline, evaluation and baselines run on the full dataset; two-tower retrieval is next. See the [roadmap](docs/ROADMAP.md).
 
 ## Results
 
-Held-out week 2020-09-16 – 2020-09-22, every customer who bought something that week (cold users included, scored 0 if no prediction).
+Held-out week 2020-09-16 – 2020-09-22: 68,984 customers who bought something that week (cold users included, scored 0 if no prediction). Models are fit on the 31.5M transactions before it.
 
 | Model | Recall@12 | Recall@100 | NDCG@12 | MAP@12 | p99 latency |
 |---|---|---|---|---|---|
-| Popularity, last 7 days | — | — | — | — | — |
-| Repurchase (28d) + popularity | — | — | — | — | — |
+| Popularity, last 7 days | 0.0255 | 0.1181 | 0.0158 | 0.0087 | — |
+| Repurchase (28d) + popularity | 0.0537 | 0.1435 | 0.0381 | 0.0263 | — |
 | Two-tower + FAISS | — | — | — | — | — |
 | Candidates + LightGBM re-ranker | — | — | — | — | — |
 
-*Numbers are filled in from `reports/*.json` as each stage lands.*
+*Numbers come from `reports/*.json`; validation-week results are in `reports/baselines_val.json`.*
 
 ## Architecture
 

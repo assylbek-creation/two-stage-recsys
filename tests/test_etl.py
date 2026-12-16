@@ -35,9 +35,9 @@ def test_etl_roundtrip(tmp_path):
         f"{cid[1]},,,,,,p2\n"
     )
     (raw / "articles.csv").write_text(
-        "article_id,product_code,prod_name,product_type_no,colour_group_code\n"
-        "0663713001,0663713,Atlanta Push Body Harlow,283,9\n"
-        "0541518023,0541518,Rae Push (Melbourne) 2p,306,10\n"
+        "article_id,product_code,prod_name,product_type_no,colour_group_code,index_code\n"
+        "0663713001,0663713,Atlanta Push Body Harlow,283,9,B\n"
+        "0541518023,0541518,Rae Push (Melbourne) 2p,306,10,D\n"
     )
 
     spark = get_spark(driver_memory="1g")
@@ -55,3 +55,4 @@ def test_etl_roundtrip(tmp_path):
     assert set(tx["customer_idx"]) == set(customers["customer_idx"])
     assert customers.filter(pl.col("customer_id") == cid[1])["club_member_status"].item() == "NONE"
     assert articles.schema["product_type_no"] == pl.Int32
+    assert set(articles["index_code"]) == {"B", "D"}

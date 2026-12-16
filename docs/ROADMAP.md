@@ -7,7 +7,7 @@
 - [x] Time-based split with leakage tests
 - [x] Metrics: Recall / Precision / NDCG / MAP@K (Kaggle definition), hand-computed tests
 - [x] Baselines: popularity, repurchase + popularity
-- [ ] Run baselines on the full data, fill the README table
+- [x] Run baselines on the full data, fill the README table
 - [ ] Item-item CF or ALS baseline
 - [ ] Two-tower v1: ID + categorical features, in-batch softmax, trained on Apple MPS
 - [ ] FAISS `IndexFlatIP` retrieval, Recall@50/100/200 vs baselines
