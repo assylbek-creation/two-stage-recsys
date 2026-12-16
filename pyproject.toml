@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-data = ["kaggle>=1.6"]
+data = ["kaggle>=1.6", "six"]  # kaggle 2.2.x imports six without declaring it
 spark = ["pyspark>=3.5"]
 train = ["torch>=2.3", "faiss-cpu>=1.8", "lightgbm>=4.3"]
 serve = ["fastapi>=0.110", "uvicorn>=0.29"]
